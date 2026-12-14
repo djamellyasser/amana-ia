@@ -1,10 +1,15 @@
 from hashlib import sha256
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
 
 import nbformat
 import pandas as pd
 from PIL import Image
 
-from src.phase3.data import OUT, ROOT, subset
+from src.phase3.data import OUT, subset
 
 
 def verify():

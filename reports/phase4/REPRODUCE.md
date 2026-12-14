@@ -8,7 +8,7 @@ For a clean Linux CPython 3.14 environment with package access, run
 python3.14 -m venv /tmp/amanai-p4
 source /tmp/amanai-p4/bin/activate
 python -m pip install -r configs/phase4/requirements.txt
-bash run_phase4.sh
+bash scripts/research/run_phase4.sh
 ```
 
 With those matching artifacts present, the run script uses one CPU thread per BLAS/OpenMP pool, validates the archive before import and rechecks any existing import. It reruns calibration and the small role models, then measures the frozen configuration. It replaces only Phase 4 generated outputs. Results are tied to the imported manifest. No GPU is needed.

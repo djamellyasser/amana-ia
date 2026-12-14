@@ -1,7 +1,7 @@
 import json,hashlib
 from collections import Counter
 from pathlib import Path
-root=Path(__file__).resolve().parent
+root=Path(__file__).resolve().parents[2]
 seen=set();ids=set();templates=set();report={};examples=[]
 schema=json.loads((root/'schema.json').read_text(encoding='utf8'))
 def protect(row):

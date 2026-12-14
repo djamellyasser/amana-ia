@@ -2,7 +2,7 @@
 import random,re,json,datetime
 from pathlib import Path
 from collections import Counter
-root=Path(__file__).resolve().parent
+root=Path(__file__).resolve().parents[2]
 (root/'data').mkdir(exist_ok=True)
 r=random.Random(20261214)
 langs='fr ar dz arabizi mixed'.split()

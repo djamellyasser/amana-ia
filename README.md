@@ -76,10 +76,12 @@ Detection precision, recall, and F-scores measure span matching. They do not mea
 |---|---|
 | `src/phase5/` | Local review app, pseudonymization, demo, and web UI |
 | `src/detection/`, `src/phase4/` | Detectors, fusion, structured identifiers, and financial classification |
-| `configs/`, `schema.json` | Shared labels, detection policy, thresholds, and model prompts |
+| `configs/`, `schema.json`, `stats.json` | Shared labels, detection policy, thresholds, model prompts, and dataset statistics |
 | `tests/`, `tests/fixtures/` | Unit tests and fictional app fixture |
 | `data/`, `data_v2/`, `resources/` | Synthetic training/development cohorts and generation resources; sealed test splits excluded |
 | `notebooks/`, `kaggle_phase3b/` | Research notebooks and Phase 3B tooling |
+| `scripts/dataset/` | Dataset-only generation and validation tools |
+| `scripts/research/` | Research runners, verification tools, and reproduction shell commands |
 | `reports/`, `docs/` | Findings, methods, evaluation notes, artifact availability, and reproduction guides |
 
 ## Research references
@@ -87,7 +89,7 @@ Detection precision, recall, and F-scores measure span matching. They do not mea
 - [Phase 4 findings](reports/phase4/research_findings.md) and [E15 inference contract](reports/phase4/hybrid_system.md)
 - [Phase 3B benchmark guide](kaggle_phase3b/README_KAGGLE_EN.md)
 - [V2 dataset card](docs/v2/dataset_card.md) and [evaluation protocol](docs/v2/evaluation_protocol.md)
-- [Arabic dataset guide](README_AR.md)
+- [Arabic dataset guide](docs/dataset/README_AR.md) and [Arabic annotation guidelines](docs/dataset/GUIDELINES_AR.md)
 - [Phase 5 evaluation and limitations](reports/phase5/README.md)
 - [Research artifact availability](docs/research-artifacts.md)
 - [Arabic UI demo guide](docs/phase5-gui-ar.md) and [English UI guide](docs/phase5-gui.md)

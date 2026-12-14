@@ -23,7 +23,7 @@ def main():
     source = Path("AmanAI_Phase3B_Results.zip")
     if not source.is_file():
         source = Path("..") / source
-    files = [Path("run_phase4.sh")]
+    files = [Path("scripts/research/run_phase4.sh")]
     for root, ext in [
         ("src/phase4", {".py"}),
         ("tests/phase4", {".py"}),

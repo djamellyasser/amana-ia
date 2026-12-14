@@ -41,7 +41,7 @@ def run(path):
 
 
 if __name__ == "__main__":
-    os.chdir(Path(__file__).resolve().parent)
+    os.chdir(Path(__file__).resolve().parents[2])
     with tempfile.TemporaryDirectory() as cache:
         os.environ["MPLCONFIGDIR"] = cache
         os.environ["IPYTHONDIR"] = cache

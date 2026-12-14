@@ -5,10 +5,13 @@ import sys
 import tempfile
 from pathlib import Path
 
-from run_notebooks import run
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from scripts.research.run_notebooks import run
 
 if __name__ == "__main__":
-    os.chdir(Path(__file__).resolve().parent)
+    os.chdir(ROOT)
     with tempfile.TemporaryDirectory() as tmp:
         os.environ.update(MPLCONFIGDIR=tmp, IPYTHONDIR=tmp)
         if "--notebooks" not in sys.argv:

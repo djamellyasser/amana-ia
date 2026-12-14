@@ -34,13 +34,13 @@ Strict matching intersects multisets of label and original start/end per documen
 
 ## Reproduce locally
 
-From the repository root use the existing CPU environment. The first command group reruns all available workers. To rebuild executed notebooks from stored scores alone use python run_phase3.py --notebooks.
+From the repository root use the existing CPU environment. The first command group reruns all available workers. To rebuild executed notebooks from stored scores alone use `python scripts/research/run_phase3.py --notebooks`.
 
 ```bash
 source .venv/bin/activate
-python run_phase3.py
-bash phase3_tests.sh
-python verify_phase3.py
+python scripts/research/run_phase3.py
+bash scripts/research/phase3_tests.sh
+python scripts/research/verify_phase3.py
 ```
 
 The test script deselects six legacy cases because they access V1 data, extra metadata, review sheets or regeneration fixtures outside this phase's allowed inputs. The remaining tests and an independent hash check cover the authorized files. Tests exercise deterministic span logic and calibration rejection, not unavailable model weights.
@@ -56,9 +56,9 @@ python -m spacy download en_core_web_lg
 python -m spacy download fr_core_news_sm
 python -m src.phase3.optional fetch backbone gliner xlmr distil
 python -m pip freeze > results/phase3/runtime/optional-packages.txt
-python run_phase3.py
-bash phase3_tests.sh
-python verify_phase3.py
+python scripts/research/run_phase3.py
+bash scripts/research/phase3_tests.sh
+python scripts/research/verify_phase3.py
 ```
 
 Optional workers run sequentially in separate offline CPU processes, batch one. Select from calibration only before reporting, with a separate four-document serial API probe. A failure leaves that system unscored. Inspect [status](../../results/phase3/runtime/status.json) after running. Written reports are a snapshot. See [Presidio](presidio_report.md), [GLiNER](gliner_report.md), [XLM-R](xlmr_report.md), [fusion](hybrid_ai_report.md), [ablation](ablation_study.md) and the [Arabic summary](summary_ar.md).

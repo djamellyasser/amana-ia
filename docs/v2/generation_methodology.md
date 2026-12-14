@@ -6,9 +6,9 @@ Executed locally with the Phase 1 Python 3.14.4 environment, CPU, IPython and Ma
 
 ```bash
 source .venv/bin/activate
-python run_v2.py
+python scripts/research/run_v2.py
 python -m pytest -q
-python verify_v2.py
+python scripts/research/verify_v2.py
 sha256sum -c docs/v2/phase1.sha256
 python -m src.v2.challenge challenge_v2/review_sheet.csv
 ```

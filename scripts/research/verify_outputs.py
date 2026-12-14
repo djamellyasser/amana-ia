@@ -1,17 +1,21 @@
 """Cross-check saved outputs against each other without reading document text."""
 
 from pathlib import Path
+import os
 import json
 import csv
 import nbformat
 from PIL import Image
 
+ROOT = Path(__file__).resolve().parents[2]
+
 
 def table(path):
-    return json.loads(Path("results", path + ".json").read_text("utf8"))
+    return json.loads((ROOT / "results" / (path + ".json")).read_text("utf8"))
 
 
 def verify():
+    os.chdir(ROOT)
     paths = sorted(Path("notebooks").glob("0[123]_*.ipynb"))
     assert len(paths) == 3
     embedded = 0

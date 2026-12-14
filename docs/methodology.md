@@ -4,7 +4,7 @@
 
 The loader accepts train and dev only. The Arabic README describes 50,000 documents, including 5,000 reserved for test. Only 45,000 were checked. The test file was listed but never opened. The generator source includes the three sets of request phrases. No held-out phrase is a detector rule. Preview is a training derivative and never contributes counts. Original generation used 20261214. New sampling uses 42.
 
-Python code points, zero-based starts and exclusive ends follow GUIDELINES_AR.md. Labels and values are literal, retaining units and internal separators. Validation checks slices and local numbering by first occurrence of each label/value pair. It cannot prove semantic completeness. Normalization happens only on analysis copies. No detector receives transformed text, gold spans, metadata or IDs.
+Python code points, zero-based starts and exclusive ends follow the [Arabic annotation guidelines](dataset/GUIDELINES_AR.md). Labels and values are literal, retaining units and internal separators. Validation checks slices and local numbering by first occurrence of each label/value pair. It cannot prove semantic completeness. Normalization happens only on analysis copies. No detector receives transformed text, gold spans, metadata or IDs.
 
 ## Descriptive measures
 
