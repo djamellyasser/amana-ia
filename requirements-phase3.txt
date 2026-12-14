@@ -1,0 +1,18 @@
+# Optional isolated CPU environment, Python 3.12. Resolve separately from Phase 1.
+numpy>=1.26,<3
+pandas>=2.2,<4
+matplotlib>=3.9
+scikit-learn>=1.5
+psutil>=5.9
+regex
+pytest
+nbformat
+ipython
+presidio-analyzer>=2.2,<3
+spacy>=3.8,<4
+gliner==0.2.27
+transformers>=4.48,<5
+huggingface-hub>=0.27,<1
+sentencepiece
+safetensors
+protobuf

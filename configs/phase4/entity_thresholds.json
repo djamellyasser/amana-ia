@@ -1,0 +1,66 @@
+{
+  "policy": "b",
+  "thresholds": {
+    "a": {
+      "ADDRESS": 0.9,
+      "AGE": 0.9,
+      "BALANCE": 0.9,
+      "CARD_NUMBER": 0.9,
+      "DATE_OF_BIRTH": 0.9,
+      "EMAIL": 0.9,
+      "LOAN_AMOUNT": 0.9,
+      "LOCATION": 0.9,
+      "PERSON": 0.9,
+      "PHONE": 0.9,
+      "PROFESSION": 0.9,
+      "SALARY": 0.9,
+      "TRANSACTION_AMOUNT": 0.9
+    },
+    "b": {
+      "ADDRESS": 0.9,
+      "AGE": 0.75,
+      "BALANCE": 0.45,
+      "CARD_NUMBER": 0.5,
+      "DATE_OF_BIRTH": 0.5,
+      "EMAIL": 0.9,
+      "LOAN_AMOUNT": 0.55,
+      "LOCATION": 0.9,
+      "PERSON": 0.9,
+      "PHONE": 0.9,
+      "PROFESSION": 0.75,
+      "SALARY": 0.9,
+      "TRANSACTION_AMOUNT": 0.35
+    },
+    "c": {
+      "ADDRESS": 0.4,
+      "AGE": 0.75,
+      "BALANCE": 0.3,
+      "CARD_NUMBER": 0.5,
+      "DATE_OF_BIRTH": 0.4,
+      "EMAIL": 0.9,
+      "LOAN_AMOUNT": 0.2,
+      "LOCATION": 0.5,
+      "PERSON": 0.8,
+      "PHONE": 0.9,
+      "PROFESSION": 0.65,
+      "SALARY": 0.2,
+      "TRANSACTION_AMOUNT": 0.35
+    },
+    "d": {
+      "ADDRESS": 0.5,
+      "AGE": 0.75,
+      "BALANCE": 0.7,
+      "CARD_NUMBER": 0.5,
+      "DATE_OF_BIRTH": 0.6,
+      "EMAIL": 0.9,
+      "LOAN_AMOUNT": 0.75,
+      "LOCATION": 0.9,
+      "PERSON": 0.9,
+      "PHONE": 0.9,
+      "PROFESSION": 0.65,
+      "SALARY": 0.9,
+      "TRANSACTION_AMOUNT": 0.35
+    }
+  },
+  "winner": "E12b"
+}

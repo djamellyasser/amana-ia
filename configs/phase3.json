@@ -1,0 +1,11 @@
+{
+ "seed":42,
+ "device":"cpu",
+ "checkpoints":{"gliner":"urchade/gliner_multi-v2.1","xlmr":"Davlan/xlm-roberta-base-ner-hrl","distil":"Davlan/distilbert-base-multilingual-cased-ner-hrl","backbone":"microsoft/mdeberta-v3-base"},
+ "thresholds":[0.2,0.3,0.4,0.5,0.6,0.7],
+ "prompts":{
+  "semantic":{"person":"PERSON","location":"LOCATION","address":"ADDRESS","profession":"PROFESSION"},
+  "expanded":{"person":"PERSON","city":"LOCATION","street address":"ADDRESS","occupation":"PROFESSION","phone number":"PHONE","email address":"EMAIL","date of birth":"DATE_OF_BIRTH","monthly salary":"SALARY","bank balance":"BALANCE","loan amount":"LOAN_AMOUNT","transaction amount":"TRANSACTION_AMOUNT"},
+  "multilingual":{"person":"PERSON","nom de personne":"PERSON","اسم شخص":"PERSON","location":"LOCATION","ville":"LOCATION","مدينة":"LOCATION","street address":"ADDRESS","adresse":"ADDRESS","عنوان":"ADDRESS","profession":"PROFESSION","مهنة":"PROFESSION"}
+ }
+}

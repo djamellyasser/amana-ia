@@ -1,0 +1,82 @@
+comptabilité|المحاسبة
+audit|التدقيق
+enseignement|التعليم
+médecine|الطب
+pharmacie|الصيدلة
+soins infirmiers|التمريض
+dentisterie|طب الأسنان
+kinésithérapie|العلاج الطبيعي
+architecture|الهندسة المعمارية
+génie civil|الهندسة المدنية
+informatique|الإعلام الآلي
+cybersécurité|الأمن السيبراني
+télécommunications|الاتصالات
+menuiserie|النجارة
+maçonnerie|البناء
+plomberie|السباكة
+électricité|الكهرباء
+peinture|الطلاء
+soudure|اللحام
+mécanique automobile|ميكانيك السيارات
+agriculture|الفلاحة
+apiculture|تربية النحل
+élevage|تربية المواشي
+pêche|الصيد البحري
+horticulture|البستنة
+confection|الخياطة
+tissage|النسيج
+broderie|التطريز
+coiffure|الحلاقة
+boulangerie|الخبازة
+pâtisserie|صناعة الحلويات
+restauration|الإطعام
+hôtellerie|الفندقة
+tourisme|السياحة
+transport routier|النقل البري
+logistique|الخدمات اللوجستية
+livraison|التوصيل
+vente|البيع
+marketing|التسويق
+publicité|الإشهار
+journalisme|الصحافة
+traduction|الترجمة
+édition|النشر
+imprimerie|الطباعة
+photographie|التصوير
+graphisme|التصميم الغرافيكي
+cinéma|السينما
+musique|الموسيقى
+théâtre|المسرح
+formation sportive|التدريب الرياضي
+recherche|البحث العلمي
+géologie|الجيولوجيا
+topographie|الطبوغرافيا
+urbanisme|التخطيط العمراني
+maintenance industrielle|الصيانة الصناعية
+climatisation|التكييف
+électronique|الإلكترونيات
+robotique|الروبوتات
+chimie|الكيمياء
+assurance|التأمين
+conseil juridique|الاستشارة القانونية
+notariat|التوثيق
+ressources humaines|الموارد البشرية
+secrétariat|السكرتارية
+archivage|الأرشفة
+bibliothéconomie|علم المكتبات
+sécurité privée|الحراسة الخاصة
+nettoyage|التنظيف
+recyclage|إعادة التدوير
+céramique|الخزف
+bijouterie|المجوهرات
+cordonnerie|إصلاح الأحذية
+horlogerie|صناعة الساعات
+optique|البصريات
+orthophonie|تقويم النطق
+psychologie|علم النفس
+nutrition|التغذية
+médecine vétérinaire|الطب البيطري
+transport maritime|النقل البحري
+aviation|الطيران
+météorologie|الأرصاد الجوية
+hydraulique|الري

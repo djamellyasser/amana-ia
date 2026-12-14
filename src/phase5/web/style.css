@@ -1,0 +1,83 @@
+:root {
+  font-family: system-ui, sans-serif;
+  background: #f4f6f5;
+  color: #172824;
+  --green: #185846;
+  --line: #d3ded8;
+  --muted: #49635b;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header, .title, .section-head, .approval, .panel-footer, h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .85rem;
+  flex-wrap: wrap;
+}
+header { padding: 1rem max(4vw, calc((100vw - 1320px) / 2)); background: #fff; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: .8rem; }
+.brand strong { color: var(--green); font-size: 1.4rem; letter-spacing: -.04em; }
+.brand span { font-size: .73rem; letter-spacing: .09em; font-weight: 700; color: var(--muted); border-left: 1px solid var(--line); padding-left: .8rem; }
+main { width: min(1320px, 92vw); margin: 2.3rem auto; }
+.title { margin-bottom: 1.3rem; align-items: end; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); letter-spacing: -.045em; margin: 0; }
+p { margin: .4rem 0; color: var(--muted); }
+.policy { display: grid; gap: .35rem; font-size: .86rem; font-weight: 650; }
+.documents, .financial-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+article, .card, .approval, dialog { background: #fff; border: 1px solid var(--line); border-radius: .75rem; }
+article { overflow: hidden; display: flex; flex-direction: column; }
+h2 { font-size: 1rem; margin: 0; }
+article h2, .section-head { padding: .9rem 1rem; border-bottom: 1px solid var(--line); }
+.protected { background: #f5fcf8; }
+#unmasked { margin: 0; padding: .55rem 1rem; background: #f4ead4; color: #61441b; }
+#badge { border-radius: 20px; padding: .28rem .55rem; background: #f4ead4; color: #61441b; font-size: .73rem; }
+#badge.approved { background: #d9eee3; color: var(--green); }
+textarea, pre {
+  padding: 1rem;
+  margin: 0;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: 1.05rem/1.75 system-ui, sans-serif;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+#original, #preview { height: 19rem; overflow: auto; }
+#original { min-height: 19rem; resize: vertical; }
+#preview { flex: 1; min-height: 19rem; }
+.panel-footer { padding: .7rem 1rem; justify-content: start; border-top: 1px solid var(--line); }
+.panel-footer label { font-size: .85rem; color: var(--muted); }
+.actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+button, select { font: inherit; color: var(--green); background: #fff; border: 1px solid var(--line); border-radius: .4rem; padding: .47rem .65rem; }
+button { cursor: pointer; font-weight: 650; }
+button:hover:not(:disabled) { background: #e9f3ee; }
+button.primary { background: var(--green); color: white; border-color: var(--green); }
+button.primary:hover:not(:disabled) { background: #104334; }
+button:disabled { opacity: .52; cursor: default; }
+:focus-visible { outline: 2px solid #238469; outline-offset: 2px; }
+textarea:focus-visible { outline-offset: -3px; }
+input[type="checkbox"] { accent-color: var(--green); }
+#notice { min-height: 1.4rem; margin: .65rem 0; }
+.table-wrap { overflow: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+td, th { padding: .65rem .8rem; text-align: start; border-bottom: 1px solid #edf1ef; }
+th { color: var(--muted); }
+td button { margin: .15rem; }
+.span-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+#empty { padding: .45rem 1rem; }
+#comparison, .approval { margin-top: 1rem; }
+.financial-results, .approval { padding: .9rem 1rem; }
+.financial-results h3 { font-size: .88rem; margin: 0; }
+.financial-results ul { padding-inline-start: 1.2rem; margin-bottom: 0; }
+dialog { color: inherit; width: min(42rem, 92vw); padding: 1.2rem; }
+dialog::backdrop { background: #17282480; }
+dialog textarea { min-height: 12rem; border: 1px solid var(--line); border-radius: .4rem; margin: .75rem 0; }
+dialog .actions { justify-content: end; margin-top: .85rem; }
+.use-selection { display: block; margin-top: .7rem; }
+@media (max-width: 700px) {
+  .documents, .financial-results { grid-template-columns: 1fr; }
+  main { margin-top: 1.2rem; }
+}

@@ -1,0 +1,134 @@
+{
+  "train": {
+    "documents": 40000,
+    "negative": 1600,
+    "repeated": 8647,
+    "mentions": 188362,
+    "labels": {
+      "CCP": 6440,
+      "PERSON": 43969,
+      "NIN": 10383,
+      "RIP": 6410,
+      "BALANCE": 10483,
+      "SALARY": 10461,
+      "EMAIL": 10332,
+      "AGE": 6357,
+      "RIB": 10331,
+      "LOAN_AMOUNT": 5982,
+      "CARD_NUMBER": 10403,
+      "LOCATION": 6426,
+      "DATE_OF_BIRTH": 6471,
+      "ADDRESS": 6461,
+      "PHONE": 10352,
+      "TRANSACTION_AMOUNT": 14378,
+      "NIF": 6435,
+      "PROFESSION": 6288
+    },
+    "languages": {
+      "arabizi": 8000,
+      "mixed": 8000,
+      "fr": 8000,
+      "dz": 8000,
+      "ar": 8000
+    },
+    "types": {
+      "statement": 5000,
+      "email": 5000,
+      "loan": 5000,
+      "card": 5000,
+      "opening": 5000,
+      "transfer": 5000,
+      "support": 5000,
+      "complaint": 5000
+    },
+    "sha256": "d04c850d1d47f87b531fa47cd34da2344a1c8286e1351a1a4887c11687f8c222"
+  },
+  "dev": {
+    "documents": 5000,
+    "negative": 200,
+    "repeated": 1070,
+    "mentions": 23665,
+    "labels": {
+      "PERSON": 5493,
+      "RIP": 832,
+      "ADDRESS": 791,
+      "CCP": 783,
+      "PHONE": 1322,
+      "AGE": 821,
+      "PROFESSION": 819,
+      "RIB": 1334,
+      "EMAIL": 1312,
+      "SALARY": 1256,
+      "LOAN_AMOUNT": 732,
+      "BALANCE": 1319,
+      "CARD_NUMBER": 1285,
+      "NIN": 1301,
+      "TRANSACTION_AMOUNT": 1812,
+      "LOCATION": 810,
+      "DATE_OF_BIRTH": 798,
+      "NIF": 845
+    },
+    "languages": {
+      "fr": 1000,
+      "dz": 1000,
+      "mixed": 1000,
+      "ar": 1000,
+      "arabizi": 1000
+    },
+    "types": {
+      "support": 625,
+      "email": 625,
+      "loan": 625,
+      "statement": 625,
+      "card": 625,
+      "complaint": 625,
+      "opening": 625,
+      "transfer": 625
+    },
+    "sha256": "6d21910f6b04202e31325cd6a38fc881abe91285c7b66c9d7725d604f1ba04a9"
+  },
+  "test": {
+    "documents": 5000,
+    "negative": 200,
+    "repeated": 1056,
+    "mentions": 23463,
+    "labels": {
+      "TRANSACTION_AMOUNT": 1784,
+      "CCP": 817,
+      "LOCATION": 792,
+      "PERSON": 5422,
+      "RIB": 1271,
+      "NIF": 819,
+      "BALANCE": 1320,
+      "LOAN_AMOUNT": 755,
+      "SALARY": 1287,
+      "CARD_NUMBER": 1291,
+      "RIP": 832,
+      "EMAIL": 1259,
+      "NIN": 1305,
+      "AGE": 783,
+      "PHONE": 1309,
+      "DATE_OF_BIRTH": 810,
+      "ADDRESS": 769,
+      "PROFESSION": 838
+    },
+    "languages": {
+      "dz": 1000,
+      "ar": 1000,
+      "mixed": 1000,
+      "fr": 1000,
+      "arabizi": 1000
+    },
+    "types": {
+      "transfer": 625,
+      "loan": 625,
+      "card": 625,
+      "support": 625,
+      "email": 625,
+      "opening": 625,
+      "statement": 625,
+      "complaint": 625
+    },
+    "sha256": "989c3ec5bca336d88d50ffaffbfdaa1c1546e83e571f12d7d12f4f12f5a29ea6"
+  }
+}

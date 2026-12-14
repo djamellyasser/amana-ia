@@ -1,0 +1,49 @@
+{
+  "inventory": {
+    "first": 684,
+    "family": 810,
+    "LOCATION": 124,
+    "PROFESSION": 164,
+    "ADDRESS": 60,
+    "jobs": 82,
+    "geographies": 62
+  },
+  "splits": {
+    "train": {
+      "documents": 40000,
+      "negative": 4800,
+      "mentions": 155272,
+      "styles": {
+        "prose": 14000,
+        "chat": 8000,
+        "semi": 10000,
+        "form": 8000
+      },
+      "sha256": "31f74e70e1a7a9b06917eefa9488ebbc33037e42e9b2ffead4221a7316c0d988"
+    },
+    "dev": {
+      "documents": 5000,
+      "negative": 600,
+      "mentions": 19322,
+      "styles": {
+        "prose": 1750,
+        "form": 1000,
+        "semi": 1250,
+        "chat": 1000
+      },
+      "sha256": "63f446a905f8b50d12b6ed80dca30ebdd265350583af26919ecc4c13ea73ac00"
+    },
+    "test": {
+      "documents": 5000,
+      "negative": 600,
+      "mentions": 19493,
+      "styles": {
+        "form": 1000,
+        "prose": 1750,
+        "chat": 1000,
+        "semi": 1250
+      },
+      "sha256": "1243bde8e2ed26ba1382b859553af81fcb8cbe046ce5f6fc102990e3283c083d"
+    }
+  }
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AmanAI · Document Review</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><strong>AmanAI</strong><span>PHASE 5</span></div>
+    <div class="actions">
+      <button id="document">Replace text</button>
+      <button id="analyze">Analyze document</button>
+      <button id="demo" class="primary">Load fictional demo</button>
+    </div>
+  </header>
+  <main>
+    <div class="title">
+      <div><h1>Document review</h1><p id="source">Load the fictional demo or enter local text.</p></div>
+      <label class="policy">Protection policy
+        <select id="policy"><option value="full">Full</option><option value="complaint">Complaint</option><option value="financial">Financial</option></select>
+      </label>
+    </div>
+    <section class="documents" aria-label="Document comparison">
+      <article>
+        <h2><label for="original">Original document</label></h2>
+        <textarea id="original" dir="auto" readonly spellcheck="false"></textarea>
+        <div class="panel-footer">
+          <label for="label">Span label</label><select id="label"></select>
+          <button id="add">Add selection</button>
+        </div>
+      </article>
+      <article class="protected">
+        <h2>Protected preview <span id="badge">Awaiting approval</span></h2>
+        <p id="unmasked" role="status" hidden>Original text — no masking applied</p>
+        <pre id="preview" dir="auto"></pre>
+        <div class="panel-footer"><button id="evaluate">Compare financial extraction</button></div>
+      </article>
+    </section>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <section class="card" aria-labelledby="span-heading">
+      <div class="section-head">
+        <h2 id="span-heading">Review spans</h2>
+        <div class="actions"><button id="link">Link confirmed repeats</button><button id="unlink">Unlink selected</button></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Select</th><th scope="col">Text</th><th scope="col">Label</th><th scope="col">Code points</th><th scope="col">Repeat group</th><th scope="col">Policy</th><th scope="col">Actions</th></tr></thead>
+          <tbody id="spans"></tbody>
+        </table>
+        <p id="empty">Select text in the original document to add a span.</p>
+      </div>
+    </section>
+    <section class="card" id="comparison" hidden aria-labelledby="financial-heading">
+      <div class="section-head"><h2 id="financial-heading">Financial extraction</h2></div>
+      <div class="financial-results">
+        <div><h3>Original</h3><ul id="before"></ul></div>
+        <div><h3>Protected preview</h3><ul id="after"></ul></div>
+      </div>
+    </section>
+    <section class="approval" aria-label="Approval and download">
+      <label><input id="confirm" type="checkbox"> I reviewed the entire original and the protected preview.</label>
+      <div class="actions"><button id="approve">Approve preview</button><button id="download" class="primary">Download protected text</button></div>
+    </section>
+  </main>
+
+  <dialog id="document-dialog">
+    <form method="dialog">
+      <h2><label for="new-text">Replace original text</label></h2>
+      <p>Replacing the text clears spans and approval.</p>
+      <textarea id="new-text" dir="auto" spellcheck="false"></textarea>
+      <div class="actions"><button value="cancel">Cancel</button><button value="save" class="primary">Replace text</button></div>
+    </form>
+  </dialog>
+  <dialog id="edit-dialog">
+    <form method="dialog">
+      <h2>Edit span</h2>
+      <p id="edit-text" dir="auto"></p>
+      <label>Label <select id="edit-label"></select></label>
+      <label class="use-selection"><input id="use-selection" type="checkbox"> Use current selection for span boundaries</label>
+      <div class="actions"><button value="cancel">Cancel</button><button value="save" class="primary">Save span</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

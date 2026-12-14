@@ -1,0 +1,30 @@
+des Lilas|الليلك
+des Jasmins|الياسمين
+des Pins|الصنوبر
+des Roses|الورود
+du Port|الميناء
+des Artisans|الحرفيين
+des Écoles|المدارس
+des Cèdres|الأرز
+des Jardins|الحدائق
+des Oliviers|الزيتون
+du Soleil|الشمس
+du Levant|الشروق
+des Fleurs|الزهور
+des Sources|الينابيع
+du Lac|البحيرة
+du Moulin|المطحنة
+du Stade|الملعب
+du Marché|السوق
+de la Paix|السلام
+de la Liberté|الحرية
+des Orangers|البرتقال
+du Printemps|الربيع
+des Palmiers|النخيل
+des Dunes|الكثبان
+des Fontaines|النوافير
+des Étoiles|النجوم
+du Sable|الرمال
+des Amandiers|اللوز
+du Verger|البستان
+du Phare|المنارة
