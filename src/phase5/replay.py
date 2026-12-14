@@ -1,35 +1,54 @@
-"""Read-only, ID and digest checked, fictional development fixtures."""
+"""Small, fictional application fixtures; research replay data is separate."""
 
 import json
-from hashlib import sha256
+import re
 from pathlib import Path
 
-from src.phase4.adaptive_hybrid_detector import AdaptiveHybridDetector
-from src.phase4.candidate_audit import K, cached, subset
+from src.detection.entity_fusion import Fusion
+from src.detection.regex_detector import RegexDetector
+
+ROOT = Path(__file__).resolve().parents[2]
+FIXTURE = ROOT / "tests/fixtures/fictional_transfer.json"
+
+
+class LocalDetector:
+    """Portable E2 rules plus optional frozen neural proposals."""
+
+    def __init__(self):
+        self.base = RegexDetector(mode="E2")
+        self.adapter = None
+        self.review_queue = []
+
+    def detect_from_candidates(self, text, candidates):
+        return Fusion().merge(text, self._rules(text) + candidates)
+
+    def _rules(self, text):
+        proposals = self.base.detect(text)
+        cues = {
+            "PERSON": r"(?:name|nom|الاسم|اسمي)\s*[:：]\s*([^\n،,.]+)",
+            "ADDRESS": r"(?:address|adresse|العنوان)\s*[:：]\s*([^\n،,.]+)",
+        }
+        for label, pattern in cues.items():
+            for match in re.finditer(pattern, text, re.I):
+                start, end = match.span(1)
+                proposals.append(
+                    dict(start=start, end=end, label=label, text=text[start:end], source="cue")
+                )
+        return proposals
+
+    def detect(self, text):
+        candidates = self.adapter.candidates(text) if self.adapter is not None else []
+        return self.detect_from_candidates(text, candidates)
 
 
 def detector():
-    d = AdaptiveHybridDetector()
-    if d.variant != "guard_recall":
-        raise ValueError("Wrong E15 configuration")
-    return d
+    return LocalDetector()
 
 
 def fixtures(cohort):
-    if cohort not in ("challenge", "calibration"):
-        raise ValueError("Development only")
-    files = json.loads((K / "experiment_manifest.json").read_text())["files"]
-    source = json.loads((K / "configs/export_manifest.json").read_text())["files"]
-    path = (
-        "challenge_v2/challenge_dev.jsonl"
-        if cohort == "challenge"
-        else "data_v2/dev.jsonl"
-    )
-    cache = f"predictions/E6B_{cohort}_raw.jsonl"
-    for f, h in [(Path(path), source[path]["sha256"]), (K / cache, files[cache])]:
-        if sha256(f.read_bytes()).hexdigest() != h:
-            raise ValueError("Incompatible corpus or cache")
-    rows = subset(cohort)
-    if not all(r["synthetic"] is True for r in rows):
-        raise ValueError("Fictional examples only")
-    return list(zip(rows, cached("E6B", cohort, rows, True), strict=True))
+    if cohort not in ("demo", "challenge"):
+        raise ValueError("Only the checked-in fictional demo fixture is available")
+    row = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    if row.get("synthetic") is not True or row.get("prediction_source") != "fixture-cache":
+        raise ValueError("Invalid fictional demo fixture")
+    return [(row, row["predictions"])]

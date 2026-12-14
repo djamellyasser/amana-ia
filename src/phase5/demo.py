@@ -9,7 +9,8 @@ from pathlib import Path
 from .replay import detector, fixtures
 from .review import LABELS, Review, Span, masks
 
-HELP = """Offsets count Unicode code points from zero, end excluded. Rows start at 1.
+HELP = """This fictional fixture has stored illustrative predictions, not E15 results.
+Offsets count Unicode code points from zero, end excluded. Rows start at 1.
 add START END LABEL [GROUP]    edit ROW START END LABEL [GROUP]
 remove ROW    find STRING    show    hints    labels    preview
 policy full|complaint|financial    APPROVE    export    quit
@@ -113,10 +114,8 @@ def interact(r, hints, path):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--input", type=Path, help="Local JSON with text and predictions")
-    p.add_argument(
-        "--cohort", choices=["challenge", "calibration"], default="challenge"
-    )
-    p.add_argument("--index", type=int, default=95)
+    p.add_argument("--cohort", choices=["demo", "challenge"], default="demo")
+    p.add_argument("--index", type=int, default=0, help="Only index 0 is included")
     p.add_argument("--out", type=Path, default=Path("protected.txt"))
     p.add_argument(
         "--simulate",
@@ -134,10 +133,10 @@ def main():
         hints = []
         print("Supplied predictions • provenance unverified")
     else:
-        print("Cached E15 guard_recall • fictional development • no live GLiNER")
-        row, n = fixtures("challenge" if opt.simulate else opt.cohort)[
-            95 if opt.simulate else opt.index
-        ]
+        if opt.index != 0:
+            p.error("Only fictional demo index 0 is included")
+        print("Cached fictional fixture predictions • illustrative, not E15 results")
+        row, n = fixtures("demo")[0]
         d = detector()
         r = Review(row["text"], d.detect_from_candidates(row["text"], n))
         hints = d.review_queue

@@ -19,7 +19,7 @@ python3 kaggle_phase3b/verify_package.py
 11. لاستيراد النتائج محليًا شغّل الأمر التالي من جذر المستودع في WSL، وعدّل مسار التنزيل عند الحاجة.
 
 ```bash
-python3 kaggle_phase3b/import_results.py /mnt/c/Users/PC/Downloads/AmanAI_Phase3B_Results.zip --repo .
+python3 kaggle_phase3b/import_results.py /path/to/AmanAI_Phase3B_Results.zip --repo .
 ```
 
 يتحقق البرنامج من البصمات ويحفظ كل تشغيل في مجلد مستقل داخل results/phase3b/ ويرفض الكتابة فوق مجلد موجود. استخدم أرشيفك الموثوق فقط، فالبصمة تتحقق من سلامة المحتوى ولا تثبت هوية صاحبه. تظل نتائج المرحلة الثالثة محفوظة. تقيس التجربة اكتشاف المعلومات الحساسة ولا تثبت فعالية إخفاء الهوية.

@@ -5,7 +5,7 @@
 Executed locally with the Phase 1 Python 3.14.4 environment, CPU, IPython and Matplotlib. The [runtime lock](../runtime-lock.txt) gives the measured dependencies. From the project root with the existing environment run
 
 ```bash
-source /tmp/dz42/bin/activate
+source .venv/bin/activate
 python run_v2.py
 python -m pytest -q
 python verify_v2.py

@@ -94,7 +94,7 @@ async function request(action, args = {}) {
   busy = true;
   controls();
   $("notice").textContent = {
-    demo: "Loading cached E15 predictions…",
+    demo: "Loading cached fictional fixture predictions…",
     analyze: "Analyzing document locally…",
   }[action] || "";
   try {
@@ -120,7 +120,7 @@ async function request(action, args = {}) {
       else render(result);
     }
     $("notice").textContent = state.problem || (action === "demo"
-      ? "The cached predictions missed a card. Select its full number in the original and add it as CARD_NUMBER."
+      ? "The illustrative fixture predictions omit a card. Select its full number in the original and add it as CARD_NUMBER."
       : "");
   } catch (error) {
     $("notice").textContent = error.message;

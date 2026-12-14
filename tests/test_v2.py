@@ -24,7 +24,11 @@ def test_immutable():
     for line in (ROOT / "docs/v2/phase1.sha256").read_text("utf8").splitlines():
         expected, path = line.split("  ")
         assert "test.jsonl" not in path
-        assert sha256((ROOT / path).read_bytes()).hexdigest() == expected
+        source = ROOT / path
+        if source.is_file():
+            assert sha256(source.read_bytes()).hexdigest() == expected
+        else:
+            assert path.startswith("results/"), f"Missing published source artifact: {path}"
 
 
 @pytest.mark.parametrize("version", ["V1", "V2", "challenge"])
@@ -157,6 +161,10 @@ def test_gaps():
     assert a["value_gap"] == a["context_gap"] == 1 and a["unseen_n"] == 1
 
 
+@pytest.mark.skipif(
+    not (CHALLENGE / "review_sheet.csv").is_file(),
+    reason="Challenge review inputs are intentionally not public deliverables",
+)
 def test_blind_review(tmp_path):
     with (CHALLENGE / "review_sheet.csv").open(encoding="utf8") as f:
         rows = list(csv.DictReader(f))
@@ -175,6 +183,10 @@ def test_blind_review(tmp_path):
     assert agreement(sheet)["f1"] == 1
 
 
+@pytest.mark.skipif(
+    not (ROOT / "resources/v2/challenge_originals.txt").is_file(),
+    reason="Challenge generation seed inputs are intentionally not public deliverables",
+)
 def test_challenge_reproducible(tmp_path, monkeypatch):
     from src.v2 import challenge
 

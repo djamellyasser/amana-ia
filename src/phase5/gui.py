@@ -8,8 +8,6 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Lock
 
-from src.phase3.optional import system
-
 from .evaluate import fields
 from .replay import detector, fixtures
 from .review import LABELS, Review, Span, masks
@@ -21,6 +19,18 @@ ASSETS = {
     "/style.css": ("style.css", "text/css"),
 }
 DETECTOR_ERRORS = (ImportError, OSError, KeyError, ValueError, RuntimeError)
+
+
+def system(*args):
+    """Load optional local GLiNER weights only after a user requests analysis."""
+    import json
+
+    from src.data.loader import ROOT
+    from src.detection.gliner_detector import GLiNERDetector
+    from src.phase3.optional import checkpoint
+
+    config = json.loads((ROOT / "configs/phase3.json").read_text("utf-8"))
+    return GLiNERDetector(checkpoint("gliner"), config["prompts"]["expanded"], 0.7)
 
 
 def browser_span(text, selection, label):
@@ -100,10 +110,13 @@ class Session:
                 if model.adapter is None:
                     model.adapter = system("E6", None)
                 predictions = model.detect(r.text)
-                mode = "Local E15 · Live GLiNER on CPU"
+                mode = "Local E2 rules + GLiNER proposals"
             except DETECTOR_ERRORS:
                 predictions = model.detect_from_candidates(r.text, [])
-                mode = "Local E15 · CPU fallback (GLiNER unavailable)"
+                mode = (
+                    "Local E2 CPU rules · GLiNER unavailable; see docs/phase5-gui.md "
+                    "for the dependency and checkpoint setup"
+                )
             candidates = Review(r.text, predictions, r.policy).ordered()
         except DETECTOR_ERRORS:
             self.source = (
@@ -163,10 +176,9 @@ class Session:
                 for side, text in (("before", r.text), ("after", preview))
             }
         if action == "demo":
-            row, neural = fixtures("challenge")[95]
-            predictions = self.get_model().detect_from_candidates(row["text"], neural)
+            row, predictions = fixtures("demo")[0]
             self.review = Review(row["text"], predictions, r.policy)
-            self.source = "Cached E15 guard_recall · Fictional development fixture"
+            self.source = "Cached fictional fixture predictions · illustrative, not E15 results"
             self.pasted = False
         elif action == "document":
             self.review = Review(data["text"], policy=r.policy)

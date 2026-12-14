@@ -128,10 +128,10 @@ def test_dialog_simulation(tmp_path, monkeypatch):
     assert path.read_text() == "[PERSON_1] [PERSON_1]"
 
 
-def test_e15_simulated_addition():
+def test_fictional_demo_simulated_addition():
     with pytest.raises(ValueError):
         fixtures("test")
-    row, n = fixtures("challenge")[95]
+    row, n = fixtures("challenge")[0]
     d = detector()
     a = Review(row["text"], d.detect_from_candidates(row["text"], n))
     assert not any(e.label == "CARD_NUMBER" for e in a.spans)

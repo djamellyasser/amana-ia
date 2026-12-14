@@ -1,18 +1,17 @@
 # Reproducing the experiment
 
-Run from the original project root with the Phase 4 files overlaid. This export relies on the existing repository, including legacy detectors, evaluator, schema, training and development files, challenge development, Phase 3 partition lists, Kaggle import utilities, export manifest and original AmanAI_Phase3B_Results.zip. Keep sealed data inaccessible. Do not run Python with optimization enabled. Do not deserialize joblib files from untrusted sources.
+Run from the repository root after obtaining the matching Phase 3B archive and Phase 4 model artifacts from the project maintainer. This research export also requires legacy detectors, the schema, training and development files, challenge development inputs, Phase 3 partition lists, Kaggle import utilities, and the export manifest. These generated/local artifacts are not part of this public checkout. Keep sealed data inaccessible. Do not run Python with optimization enabled. Do not deserialize joblib files from untrusted sources.
 
 For a clean Linux CPython 3.14 environment with package access, run
 
 ```bash
-cd /mnt/c/Users/PC/Downloads/DZ-PII-Bank-50K
 python3.14 -m venv /tmp/amanai-p4
 source /tmp/amanai-p4/bin/activate
 python -m pip install -r configs/phase4/requirements.txt
 bash run_phase4.sh
 ```
 
-For this session the equivalent environment was built from cached wheels. The run script uses one CPU thread per BLAS/OpenMP pool, validates the archive before import and rechecks any existing import. It reruns calibration and the small role models, then measures the frozen configuration. It replaces only Phase 4 generated outputs. Preserve prior Phase 4 exports separately if required. Results are tied to the specific imported manifest. No model download or GPU is needed. pytest includes a legacy reproducibility test that builds isolated fixtures under its temporary directory. The access guard protects both project test paths.
+With those matching artifacts present, the run script uses one CPU thread per BLAS/OpenMP pool, validates the archive before import and rechecks any existing import. It reruns calibration and the small role models, then measures the frozen configuration. It replaces only Phase 4 generated outputs. Results are tied to the imported manifest. No GPU is needed.
 
 For diagnostics alone with previously fitted local artifacts and frozen configuration, run
 

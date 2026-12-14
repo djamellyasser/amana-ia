@@ -1,19 +1,53 @@
+# Python environments and caches
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
 .venv/
 venv/
+env/
+
+# Secrets and local settings
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+
+# Local review inputs, exports, and run outputs
+exports/
+local_review/
+*.review.json
+*.review-input.*
+protected.txt
 results/
+
+# Downloaded model weights and caches
 models/
 *.joblib
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.bin
+.cache/huggingface/
+huggingface/
+
+# Generated packages and archives
 *.zip
-preview.jsonl
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+
+# Private/sealed evaluation material
 challenge_v2/
 challenge_*.jsonl
 data/test.jsonl
 data_v2/test.jsonl
 data_v2/test.meta.jsonl
+preview.jsonl

@@ -37,7 +37,7 @@ Strict matching intersects multisets of label and original start/end per documen
 From the repository root use the existing CPU environment. The first command group reruns all available workers. To rebuild executed notebooks from stored scores alone use python run_phase3.py --notebooks.
 
 ```bash
-source /tmp/dz42/bin/activate
+source .venv/bin/activate
 python run_phase3.py
 bash phase3_tests.sh
 python verify_phase3.py

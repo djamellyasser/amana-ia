@@ -94,7 +94,7 @@ def test_gui_http_review_workflow(review_http):
         response, body = exchange("GET", path)
         assert response.status == 200 and body
     cached = post("demo")
-    assert "Cached E15" in cached["source"]
+    assert "illustrative, not E15 results" in cached["source"]
     assert [s["label"] for s in cached["spans"]] == ["PERSON"]
     card = "2843  2674  7435  2337"
     assert card in cached["preview"]
@@ -194,7 +194,7 @@ def test_pasted_arabic_complaint(review_http, monkeypatch):
     assert exported == expected and card not in exported
 
     automatic = post("analyze")
-    assert "CPU fallback (GLiNER unavailable)" in automatic["source"]
+    assert "E2 CPU rules" in automatic["source"]
     assert {(span["label"], span["text"]) for span in automatic["spans"]} >= {
         ("PERSON", "أمينة بن سالم"),
         ("ADDRESS", "12 شارع الياسمين"),

@@ -5,9 +5,6 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from src.phase4.financial.amount_detector import detect
-from src.phase4.financial.context_extractor import context
-
 from .replay import detector, fixtures
 from .review import FIN, POLICIES, Review, Span, masks
 
@@ -40,13 +37,24 @@ def exposure(gold, masked):
 
 
 def fields(d, t):
+    """Lightweight, descriptive money cue summary for the UI; not a benchmark."""
+    import re
+
+    from src.phase4.financial.amount_detector import detect
+
     items = detect(t)
-    if not items:
-        return Counter()
-    x = [context(t, items, i, d.role["window"]) for i in range(len(items))]
-    return Counter(
-        (str(y), e["text"]) for y, e in zip(d.classifier.predict(x), items, strict=True)
-    )
+    result = Counter()
+    cues = {
+        "SALARY": r"salaire|revenu|راتب|نخلص|أتقاضى",
+        "BALANCE": r"solde|رصيد|بقالي|تبقى",
+        "LOAN_AMOUNT": r"crédit|prêt|قرض|كريدي",
+        "TRANSACTION_AMOUNT": r"virement|transfert|opération|تحويل|عملية",
+    }
+    for item in items:
+        left = t[max(0, item["start"] - 80) : item["start"]]
+        matches = [label for label, pattern in cues.items() if re.search(pattern, left, re.I)]
+        result[(matches[-1] if matches else "OTHER", item["text"])] += 1
+    return result
 
 
 def utility(d, t, row):
@@ -73,7 +81,7 @@ def main():
     output = []
     detail = []
     coverage = []
-    for cohort in ["calibration", "challenge"]:
+    for cohort in ["demo"]:
         totals = defaultdict(Counter)
         by_label = defaultdict(Counter)
         mix = Counter()
@@ -146,7 +154,7 @@ def main():
             w = csv.DictWriter(f, fieldnames=data[0])
             w.writeheader()
             w.writerows(data)
-    print("Cached E15 evaluation complete. Simulated review only.")
+    print("Fictional fixture diagnostic complete. Scripted review only; not a benchmark.")
 
 
 if __name__ == "__main__":

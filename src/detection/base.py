@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-from src.data.loader import LABELS
+from src.data.schema import LABELS
 
 
 def check(text, predictions):

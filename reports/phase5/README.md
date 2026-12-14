@@ -1,25 +1,12 @@
-# AmanAI Phase 5 · local review
+# AmanAI Phase 5 · archived development evaluation
 
-Use the original project root with the Phase 4 import, trusted local role classifier, training resources and Python environment. No browser, external service or network inference is used.
+The tables below document a historical diagnostic run over synthetic development cohorts with cached E15 predictions and a scripted review. They are not an evaluation of the checked-in fictional UI fixture, a human-review study, or an independent/sealed test. The Phase 3B prediction export, Phase 4 classifier, challenge inputs and generated result tables needed to regenerate these values are excluded from the public checkout.
 
-```bash
-cd /mnt/c/Users/PC/Downloads/DZ-PII-Bank-50K
-source /tmp/p4/bin/activate
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-python -m src.phase5.demo --simulate
-python -m src.phase5.demo --out protected.txt
-```
+For the current portable review app and its exact commands, see the [Phase 5 local review guide](../../docs/phase5-gui.md). Its cached fictional predictions are illustrative and are not the E15 predictions used for these historical tables.
 
-If the temporary environment is absent, create it first with Python 3.14 and install the Phase 4 lock file.
+## Historical review protocol
 
-```bash
-python3.14 -m venv /tmp/p4
-/tmp/p4/bin/python -m pip install -r configs/phase4/requirements.txt
-```
-
-## Review a document
-
-The interactive default replays E15 guard_recall with cached E6B candidates for fictional challenge index 95. It shows the original in a private terminal. The simulation exercises a missed card automatically and writes nothing. A separate interactive practice run can use the following sequence.
+The archived run replayed E15 guard_recall with cached E6B candidates for fictional challenge index 95. It showed the original in a private terminal. The scripted simulation exercised a missed card automatically and wrote nothing. The protocol used the following sequence.
 
 1. Read the entire original. Type `hints` for rejected E15 proposals. Use `find STRING` for logical offsets, including repeated occurrences. The default document has a missed card. Add it with `add 42 64 CARD_NUMBER`. Inspect the name separately. Recheck all uncovered text.
 2. Type `labels` to list allowed labels. Add with `add START END LABEL [GROUP]`, replace a row with `edit ROW START END LABEL [GROUP]` and remove with `remove ROW`. Rows start at one. Offsets start at zero and exclude the end. Python code points differ from UTF-16 indices and displayed RTL order. Splitting an extended grapheme cluster is rejected. Overlaps block preview and approval.
@@ -27,17 +14,7 @@ The interactive default replays E15 guard_recall with cached E6B candidates for 
 4. Choose `policy full` (default), `policy complaint` or `policy financial`. The complaint task permits no raw entity fields. Financial extraction permits only SALARY, BALANCE, TRANSACTION_AMOUNT and LOAN_AMOUNT matching the Phase 4 monetary grammar. All direct identifiers and other annotated fields are masked under either task. Check financial labels and boundaries before allowing raw amounts. Unrecognized text remains unchanged. Typed placeholders reveal category and confirmed links.
 5. Inspect `preview`, type `APPROVE`, check both views, then confirm with `YES`. Use `export` for a new UTF-8 text file or `quit` to discard. Changed spans and policies require another approval. Existing files are never overwritten. No token dictionary is saved. The terminal and any source input remain sensitive. Avoid recording, shared terminals or retaining scrollback.
 
-Choose other fixtures with `--cohort calibration --index 0`. For supplied E15 output use `--input local.json` containing an object with text and predictions. Each prediction requires start, end and label. Include the original span text for mismatch checks. This mode trusts the caller's provenance and does not rerun inference. Use a new session for another document. The Python API also supports Review.replace_document, which discards previous spans and approval. Keep review objects local to one user and document. Approval is an application workflow, without authentication or enforcement against a caller who directly reads draft data.
-
-## Reproduce development diagnostics
-
-```bash
-python -m src.phase5.evaluate
-python -m pytest -q tests/phase5
-python -m src.phase4.check
-```
-
-The last command runs the complete test suite with the existing sealed-path guard. The original Phase 4 archive remains unchanged. No local matching GLiNER weights were found in the project or Hugging Face cache. Live parity is unmeasured. Inference uses the original classifier plus cached neural candidates with document ID and file digest checks. No predictions are synthesized.
+The original run supported other calibration fixtures and caller-supplied predictions. That artifact-backed replay is unavailable from this checkout. No matching GLiNER weights were bundled, and live parity was not measured. Its inference used the original classifier plus cached neural candidates with document ID and file digest checks.
 
 ## Exposure
 

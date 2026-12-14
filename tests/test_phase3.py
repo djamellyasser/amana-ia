@@ -1,5 +1,6 @@
 import pandas as pd
 import pytest
+from pathlib import Path
 
 from src.detection.base import BaseDetector, check, windows
 from src.detection.entity_fusion import Fusion
@@ -87,6 +88,11 @@ def test_window_coverage():
         list(windows("a", 20, 20))
 
 
+@pytest.mark.skipif(
+    not Path("results/phase3/partitions/calibration.txt").is_file()
+    or not Path("results/phase3/partitions/reporting.txt").is_file(),
+    reason="Frozen Phase 3 partition exports are not included in the public checkout",
+)
 def test_partitions():
     a, b = subset("calibration"), subset("reporting")
     assert len(a) == 1000 and len(b) == 4000
@@ -97,6 +103,10 @@ def test_partitions():
         subset("test")
 
 
+@pytest.mark.skipif(
+    not Path("results/phase3/partitions/calibration.txt").is_file(),
+    reason="Frozen Phase 3 partition exports are not included in the public checkout",
+)
 def test_selection():
     for s in ("reporting", "challenge"):
         with pytest.raises(ValueError):
@@ -125,6 +135,10 @@ def test_only_text():
     assert calls == ["🌙"]
 
 
+@pytest.mark.skipif(
+    not Path("results/phase3/comparison/overall_metrics.csv").is_file(),
+    reason="Generated Phase 3 comparison tables are not included in the public checkout",
+)
 def test_score_consistency():
     read = lambda k: pd.read_csv(OUT / "comparison" / f"{k}.csv")
     all_rows = read("overall_metrics").query("scope=='all'")

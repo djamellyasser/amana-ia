@@ -14,6 +14,6 @@ Presidio is an analyzer framework. Its [installation documentation](https://micr
 
 ## Hardware and reproducibility
 
-Python 3.14.4, i7-10850H with AVX2, 12 logical CPUs, 7.6 GiB guest RAM, 4.2 GiB available at inspection, 220 GiB free workspace storage. NVML reported GPU access blocked by the operating system. PyTorch was absent from /tmp/dz42. Offline dependency resolution found GPU-backed Torch wheels with many CUDA libraries. Those would not supply missing model files, so this environment was left unchanged. No GPU model, CUDA capability, VRAM, neural memory or hardware minimum was established. Weight size excludes activations, framework and tokenizer overhead.
+Python 3.14.4, i7-10850H with AVX2, 12 logical CPUs, 7.6 GiB guest RAM, 4.2 GiB available at inspection, 220 GiB free workspace storage. NVML reported GPU access blocked by the operating system. PyTorch was absent from the inspected temporary environment. Offline dependency resolution found GPU-backed Torch wheels with many CUDA libraries. Those would not supply missing model files, so this environment was left unchanged. No GPU model, CUDA capability, VRAM, neural memory or hardware minimum was established. Weight size excludes activations, framework and tokenizer overhead.
 
 See [hardware log](../../results/phase3/runtime/environment.txt), [installed packages](../../results/phase3/runtime/packages.txt), [worker status](../../results/phase3/runtime/status.json), [configuration](../../configs/phase3.json) and [reproduction](research_findings.md). The optional stack is untested here.

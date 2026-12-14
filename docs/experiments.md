@@ -2,7 +2,7 @@
 
 Run on WSL with CPython 3.14.4, Intel Core i7-10850H, 12 available logical CPUs and 7.6 GiB guest memory. Host RAM and GPU model could not be established. NVML reported GPU access blocked by the OS. nvcc was absent. No GPU workload ran.
 
-Existing project environments elsewhere under the home directory were left alone. PyPI DNS resolution failed. Cached wheels supplied the analysis dependencies, pytest, IPython, ipykernel, nbclient, nbformat and JupyterLab in /tmp/dz42. The jupyter metapackage, seaborn, arabic-reshaper and python-bidi were unavailable offline. Matplotlib 3.11 provides native Arabic shaping, verified visually. Socket creation returned PermissionError 1, so the runner uses IPython directly with disabled persistent history. No Jupyter server is required.
+The recorded run used an isolated CPython 3.14 environment. PyPI DNS resolution failed during that run; cached wheels supplied the analysis dependencies, pytest, IPython, ipykernel, nbclient, nbformat and JupyterLab. The Jupyter metapackage, seaborn, arabic-reshaper and python-bidi were unavailable offline. Matplotlib 3.11 provided native Arabic shaping, verified visually. Socket creation returned PermissionError 1, so the notebook runner used IPython directly with disabled persistent history. No Jupyter server was required.
 
 | Run | Inputs | Output |
 |---|---|---|

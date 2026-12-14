@@ -1,6 +1,7 @@
 import hashlib
 import json
 from decimal import Decimal
+from pathlib import Path
 
 import joblib
 import pytest
@@ -139,6 +140,10 @@ def test_rejections():
     assert fuse("abc", [x, entity(s="cue")], "b")[0]["source"] == "cue"
 
 
+@pytest.mark.skipif(
+    not Path("results/phase3/partitions/calibration.txt").is_file(),
+    reason="Phase 3 partition exports are not included in the public checkout",
+)
 def test_isolation():
     with pytest.raises(AssertionError):
         inputs([])
@@ -149,6 +154,10 @@ def test_isolation():
     )
 
 
+@pytest.mark.skipif(
+    not Path("results/phase3b/446269bb8794280d/predictions/E6B_calibration_raw.jsonl").is_file(),
+    reason="Phase 3B prediction exports are not included in the public checkout",
+)
 def test_compatibility():
     rows = subset("calibration")
     assert len(cached("E6B", "calibration", rows, True)) == 1000
@@ -156,11 +165,19 @@ def test_compatibility():
         cached("E6B", "calibration", rows[::-1], True)
 
 
+@pytest.mark.skipif(
+    not Path("results/phase3b/446269bb8794280d/experiment_manifest.json").is_file(),
+    reason="Phase 3B integrity manifest is not included in the public checkout",
+)
 def test_integrity():
     for k, h in json.load(open(K / "experiment_manifest.json"))["files"].items():
         assert hashlib.sha256((K / k).read_bytes()).hexdigest() == h
 
 
+@pytest.mark.skipif(
+    not Path("models/phase4/financial_role_pipeline.joblib").is_file(),
+    reason="The fitted Phase 4 classifier is a local artifact, not a public deliverable",
+)
 def test_live_and_serialization(tmp_path):
     d = AdaptiveHybridDetector()
     with pytest.raises(RuntimeError):
@@ -180,6 +197,11 @@ def test_live_and_serialization(tmp_path):
     assert joblib.load(path).predict(["test"])[0] == d.classifier.predict(["test"])[0]
 
 
+@pytest.mark.skipif(
+    not Path("results/phase4/ablation_results.csv").is_file()
+    or not Path("results/phase4/candidate_flow.csv").is_file(),
+    reason="Generated Phase 4 result tables are not included in the public checkout",
+)
 def test_reconciliation():
     df = pd.read_csv(R / "ablation_results.csv")
     for _, r in df.iterrows():
@@ -198,9 +220,12 @@ def test_sealed_guard():
             guard("open", (folder + "/test.jsonl",))
 
 
+@pytest.mark.skipif(
+    not Path("kaggle_phase3b/export_manifest.json").is_file()
+    or not Path("challenge_v2/challenge_dev.jsonl").is_file(),
+    reason="The Phase 3B export manifest and challenge development input are excluded",
+)
 def test_train_dev_identity():
-    from pathlib import Path
-
     m = json.load(open("kaggle_phase3b/export_manifest.json"))
     for k in [
         "data_v2/train.jsonl",

@@ -1,0 +1,37 @@
+{
+  "id": "fictional-transfer-001",
+  "synthetic": true,
+  "document_type": "complaint",
+  "language": "fr",
+  "prediction_source": "fixture-cache",
+  "text": "Bonjour, je m’appelle Amine Benali. Je conteste un retrait de 4 500 DA. Ma carte 2843  2674  7435  2337 a été débitée sans délivrer les billets. Merci de vérifier mon compte.",
+  "predictions": [
+    {
+      "start": 22,
+      "end": 34,
+      "label": "PERSON",
+      "text": "Amine Benali",
+      "source": "fixture"
+    }
+  ],
+  "entities": [
+    {
+      "start": 22,
+      "end": 34,
+      "label": "PERSON",
+      "text": "Amine Benali"
+    },
+    {
+      "start": 62,
+      "end": 70,
+      "label": "TRANSACTION_AMOUNT",
+      "text": "4 500 DA"
+    },
+    {
+      "start": 81,
+      "end": 103,
+      "label": "CARD_NUMBER",
+      "text": "2843  2674  7435  2337"
+    }
+  ]
+}

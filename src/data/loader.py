@@ -3,8 +3,9 @@ from pathlib import Path
 
 import pandas as pd
 
+from .schema import LABELS
+
 ROOT = Path(__file__).resolve().parents[2]
-LABELS = list(json.loads((ROOT / "schema.json").read_text("utf8")))
 SPLITS = ("train", "dev")
 
 

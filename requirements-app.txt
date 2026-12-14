@@ -1,0 +1,2 @@
+# Minimal dependency for Unicode grapheme-safe span validation in the local review app.
+regex>=2024.0
